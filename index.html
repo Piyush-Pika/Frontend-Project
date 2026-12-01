@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveDynamic - Car Rental</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dark Sticky Top Header -->
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="brand">🚗 DriveDynamic</div>
+
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search cars (e.g., Swift, SUV, Creta)...">
+                <button type="button" id="search-btn">🔍</button>
+            </div>
+
+            <div class="header-actions">
+                <button class="header-btn" onclick="openRecords()">
+                    📋 Records <span id="records-badge" class="badge">0</span>
+                </button>
+                <button class="header-btn" onclick="toggleCart()">
+                    🛒 Cart <span id="cart-badge" class="badge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Menu -->
+        <nav class="category-bar">
+            <button class="cat-btn active" onclick="filterCategory('All', this)">All Cars</button>
+            <button class="cat-btn" onclick="filterCategory('Hatchback', this)">Hatchback</button>
+            <button class="cat-btn" onclick="filterCategory('SUV', this)">SUV</button>
+            <button class="cat-btn" onclick="filterCategory('Sedan', this)">Sedan</button>
+            <button class="cat-btn" onclick="filterCategory('MPV', this)">MPV</button>
+        </nav>
+    </header>
+
+    <!-- Split Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-left">
+            <div class="hero-overlay">
+                <span class="hero-small-tag">NEW FLEET • BEST RATES</span>
+                <h1>DRIVE FOR EVERY JOURNEY</h1>
+                <p>Reliable, clean, and affordable cars ready for city rides and highway trips.</p>
+                <a href="#fleet-section" class="hero-cta">EXPLORE CARS</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-offer-badge">UP TO<br><strong>25%</strong><br>OFF</div>
+            <span class="hero-sub">TRENDING RIDES</span>
+            <h2>CITY &amp; HIGHWAY<br><span>RENTALS</span></h2>
+            <p class="hero-tagline">Quality Cars. Better Drives.</p>
+        </div>
+    </section>
+
+    <!-- Fleet Section Heading -->
+    <div id="fleet-section" class="section-heading">
+        <span>EXPLORE OUR FLEET</span>
+        <h2>Choose Your Ride</h2>
+    </div>
+
+    <!-- Main Layout: Car Grid + Cart & Customer Form Sidebar -->
+    <div class="main-container">
+
+        <!-- Left Side: Dynamic Car Cards Grid -->
+        <main class="products-section">
+            <div id="car-grid" class="car-grid">
+                <!-- Car cards will be generated here by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Right Side: Rental Cart + Customer Form -->
+        <aside id="cart-sidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Rental Cart</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+
+            <div id="cart-items" class="cart-items">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-summary-title">Cart Total</div>
+                <div class="summary-row">
+                    <span>Total Days:</span>
+                    <span id="total-items">0</span>
+                </div>
+                <div class="grand-total-row">
+                    <span>Grand Total:</span>
+                    <span>₹<span id="grand-total">0</span></span>
+                </div>
+            </div>
+
+            <!-- Customer Details Form right below the Cart -->
+            <div class="sidebar-form-section">
+                <h4>Customer Details</h4>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="cust-name">Full Name</label>
+                        <input type="text" id="cust-name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cust-phone">Phone Number</label>
+                        <input type="tel" id="cust-phone" placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cust-address">Address</label>
+                        <textarea id="cust-address" rows="2" placeholder="Enter your address" required></textarea>
+                    </div>
+
+                    <button type="submit" class="checkout-btn">Submit the Booking</button>
+                </form>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Dark Overlay behind Slide Panel -->
+    <div id="drawer-overlay" class="drawer-overlay" onclick="closeRecords()"></div>
+
+    <!-- Slide-Out Customer Records Panel -->
+    <div id="records-drawer" class="records-drawer">
+        <div class="drawer-header">
+            <h3>Saved Customer Records</h3>
+            <button class="close-btn" onclick="closeRecords()">&times;</button>
+        </div>
+        <div id="records-list" class="records-list">
+            <p class="empty-msg">No customer details submitted yet.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
